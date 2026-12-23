@@ -347,6 +347,68 @@ function addRule(rule = {}) {
   row.append(remove);
   $("rules").append(row);
 }
+let modelRequest = 0,
+  fetchedModels = [],
+  savedModels = [];
+const modelSelect = $("model-select");
+const fetchModels = $("fetch-models");
+const modelStatus = $("model-status");
+const modelHint = modelStatus.textContent;
+function resetModels() {
+  // Responses from the previous address, key or settings session are obsolete.
+  modelRequest++;
+  fetchedModels = [];
+  modelSelect.replaceChildren(new Option("请先获取模型列表", ""));
+  modelSelect.disabled = true;
+  fetchModels.disabled = !$("endpoint").value.trim();
+  fetchModels.textContent = "获取可用模型";
+  modelStatus.textContent = modelHint;
+  modelStatus.className = "";
+}
+function syncModelSelection() {
+  modelSelect.value = $("model-name").value.trim();
+  if (modelSelect.selectedIndex < 0) modelSelect.selectedIndex = 0;
+}
+function showModels(ids) {
+  fetchedModels = ids;
+  const prompt = new Option("请选择模型", "");
+  prompt.disabled = true;
+  const options = document.createDocumentFragment();
+  options.append(prompt);
+  for (const id of ids) options.append(new Option(id, id));
+  modelSelect.replaceChildren(options);
+  modelSelect.disabled = false;
+  syncModelSelection();
+  fetchModels.textContent = "刷新列表";
+  modelStatus.textContent = `已获取 ${ids.length} 个模型。选择后会自动填入模型名称。`;
+  modelStatus.className = "success-text";
+}
+$("endpoint").oninput = $("key").oninput = resetModels;
+$("model-name").oninput = syncModelSelection;
+modelSelect.onchange = () => {
+  if (modelSelect.value) $("model-name").value = modelSelect.value;
+};
+fetchModels.onclick = async () => {
+  const baseUrl = $("endpoint").value.trim();
+  if (!baseUrl || fetchModels.disabled || $("model").disabled) return;
+  resetModels();
+  const current = modelRequest;
+  fetchModels.disabled = true;
+  fetchModels.textContent = "正在获取…";
+  modelStatus.textContent = "正在向服务查询模型列表…";
+  try {
+    const ids = await invoke("list_models", { baseUrl, apiKey: $("key").value.trim() });
+    if (current !== modelRequest) return;
+    showModels(ids);
+  } catch (error) {
+    if (current !== modelRequest) return;
+    fetchModels.textContent = "重新获取";
+    modelStatus.textContent = String(error);
+    modelStatus.className = "error";
+  } finally {
+    if (current === modelRequest) fetchModels.disabled = false;
+  }
+};
 function fillSettings() {
   $("rules").replaceChildren();
   rules.forEach(addRule);
@@ -356,6 +418,8 @@ function fillSettings() {
   $("model-name").value = model?.model || "";
   $("key").value = model?.api_key || "";
   $("excerpt").checked = !!model?.include_excerpt;
+  resetModels();
+  if (savedModels.length) showModels(savedModels);
 }
 $("add-rule").onclick = () => {
   addRule();
@@ -363,6 +427,7 @@ $("add-rule").onclick = () => {
 };
 $("use-model").onchange = () => {
   $("model").disabled = !$("use-model").checked;
+  resetModels();
 };
 $("save").onclick = () => {
   const rows = $$(".rule").map((row) =>
@@ -387,6 +452,7 @@ $("save").onclick = () => {
     return notify("规则保存失败，请检查本机存储空间");
   }
   model = next;
+  savedModels = next ? fetchedModels : [];
   rules = rows;
   plan = null;
   $("key").value = "";

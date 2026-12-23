@@ -43,6 +43,7 @@ svg {
   vertical-align: middle;
 }
 button,
+select,
 input {
   font: inherit;
   color: inherit;
@@ -97,6 +98,7 @@ button.icon {
   background: none;
 }
 button:focus-visible,
+select:focus-visible,
 input:focus-visible,
 summary:focus-visible {
   outline: 3px solid #2285e04d;
@@ -396,12 +398,14 @@ body.drag #drop {
 .path:focus-within {
   border-color: var(--blue);
 }
-input:not([type="radio"], [type="checkbox"]) {
+input:not([type="radio"], [type="checkbox"]),
+select {
   min-width: 0;
   width: 100%;
   background: white;
 }
-input:not([type="radio"], [type="checkbox"], #destination) {
+input:not([type="radio"], [type="checkbox"], #destination),
+select {
   padding: 9px 12px;
   border: 1px solid #cfd9e4;
   border-radius: 8px;
@@ -593,7 +597,42 @@ fieldset label:not(:has([type="checkbox"])),
   min-width: 0;
 }
 fieldset > label:last-child {
-  margin-top: 8px;
+  margin-top: 14px;
+}
+/* Keep long provider model IDs from expanding the WebKit fieldset. */
+#model .row label:has(select) {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+.connection {
+  align-items: flex-end;
+  margin-bottom: 14px;
+}
+#model .connection label {
+  margin-bottom: 0;
+}
+#fetch-models {
+  flex: 0 0 120px;
+  font-size: 13px;
+  color: var(--blue);
+  background: var(--tint);
+}
+#model-select {
+  height: 40px;
+  text-overflow: ellipsis;
+}
+#model-select:disabled {
+  color: var(--grey);
+  background: #f6f8fb;
+}
+#model-status {
+  margin-top: -6px;
+}
+#model-status.error {
+  color: #a33b1a;
+}
+#model-status.success-text {
+  color: #187058;
 }
 #rules {
   margin: 15px 0 10px;

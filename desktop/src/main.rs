@@ -1,7 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use doc_archive::{
-    classify::{Model, Rule},
+    classify::{self, Model, Rule},
     operations::{self, Batch},
     planner::{self, Plan},
     state_dir, Mode,
@@ -28,6 +28,11 @@ async fn pick(files: bool) -> Result<Vec<PathBuf>, String> {
         dialog.pick_folder().await.into_iter().collect()
     };
     Ok(selected.into_iter().map(|f| f.path().to_owned()).collect())
+}
+
+#[tauri::command]
+async fn list_models(base_url: String, api_key: String) -> Result<Vec<String>, String> {
+    work(move || classify::list_models(&base_url, &api_key).map_err(str::to_owned)).await
 }
 
 #[tauri::command]
@@ -97,7 +102,13 @@ fn main() {
         }))
         .manage(Session::default())
         .invoke_handler(tauri::generate_handler![
-            pick, preview, revise, apply, history, undo
+            pick,
+            list_models,
+            preview,
+            revise,
+            apply,
+            history,
+            undo
         ])
         .run(tauri::generate_context!())
         .expect("1516归档助手启动失败");

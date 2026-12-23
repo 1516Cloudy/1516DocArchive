@@ -233,9 +233,9 @@ fn project<'a>(
     (OTHER, "未识别项目")
 }
 
-fn endpoint(config: &Model) -> Result<String, &'static str> {
+fn service_base(base_url: &str, api_key: &str) -> Result<String, &'static str> {
     const INVALID: &str = "模型地址应使用 HTTPS 或本机 HTTP，且不能包含凭据、查询参数或片段";
-    let mut url = Url::parse(config.base_url.trim()).map_err(|_| INVALID)?;
+    let mut url = Url::parse(base_url.trim()).map_err(|_| INVALID)?;
     if !url.username().is_empty()
         || url.password().is_some()
         || url.query().is_some()
@@ -252,15 +252,84 @@ fn endpoint(config: &Model) -> Result<String, &'static str> {
         }
         _ => return Err(INVALID),
     }
-    if config.model.trim().is_empty() || config.api_key.chars().any(char::is_control) {
-        return Err("请检查模型名称和密钥格式");
+    if api_key.chars().any(char::is_control) {
+        return Err("请检查 API 密钥格式");
     }
-    let base = url.as_str().trim_end_matches('/');
-    Ok(if base.ends_with("/chat/completions") {
-        base.into()
+    // Strip endpoint suffixes from the path only, preserving provider-specific prefixes.
+    let path = url.path().trim_end_matches('/');
+    let prefix = path
+        .strip_suffix("/chat/completions")
+        .or_else(|| path.strip_suffix("/models"))
+        .unwrap_or(path);
+    Ok(format!("{}{prefix}", &url[..url::Position::BeforePath]))
+}
+
+fn endpoint(config: &Model) -> Result<String, &'static str> {
+    let base = service_base(&config.base_url, &config.api_key)?;
+    if config.model.trim().is_empty() {
+        return Err("请填写模型名称");
+    }
+    Ok(format!("{base}/chat/completions"))
+}
+
+fn model_agent(timeout_secs: u64) -> ureq::Agent {
+    ureq::AgentBuilder::new()
+        .timeout(Duration::from_secs(timeout_secs))
+        .redirects(0)
+        .try_proxy_from_env(false)
+        .build()
+}
+
+fn authorize(req: ureq::Request, api_key: &str) -> ureq::Request {
+    let key = api_key.trim();
+    if key.is_empty() {
+        req
     } else {
-        format!("{base}/chat/completions")
-    })
+        req.set("Authorization", &format!("Bearer {key}"))
+    }
+}
+
+/// Query only the provider's model catalogue. Never send document data or relay error bodies.
+pub fn list_models(base_url: &str, api_key: &str) -> Result<Vec<String>, &'static str> {
+    const INVALID: &str = "无法识别模型列表，请检查服务地址或手动填写模型名称";
+    let base = service_base(base_url, api_key)?;
+    let req = model_agent(15).get(&format!("{base}/models"));
+    let reply = authorize(req, api_key)
+        .set("Accept", "application/json")
+        .call()
+        .map_err(|err| match err {
+            ureq::Error::Status(401 | 403, _) => "无法访问模型列表，请检查 API 密钥和权限",
+            ureq::Error::Status(404 | 405, _) => {
+                "未找到模型列表，请检查地址是否需要 /v1 或手动填写模型名称"
+            }
+            ureq::Error::Status(429, _) => "请求过于频繁，请稍后重试",
+            _ => "获取模型失败，请检查服务地址和网络，或手动填写模型名称",
+        })?;
+    if reply.status() != 200 {
+        return Err("服务未直接返回模型列表，请检查服务地址或手动填写模型名称");
+    }
+    let body: Value =
+        serde_json::from_reader(reply.into_reader().take(4 * 1024 * 1024)).map_err(|_| INVALID)?;
+    let data = body["data"].as_array().ok_or(INVALID)?;
+    let key = api_key.trim();
+    let mut ids: Vec<_> = data
+        .iter()
+        .filter_map(|entry| entry["id"].as_str())
+        .map(str::trim)
+        .filter(|id| {
+            !id.is_empty()
+                && id.len() <= 512
+                && !id.chars().any(char::is_control)
+                && (key.is_empty() || !id.contains(key))
+        })
+        .map(str::to_owned)
+        .collect();
+    ids.sort_unstable();
+    ids.dedup();
+    if ids.is_empty() {
+        return Err("服务未返回可用模型，请检查密钥权限或手动填写模型名称");
+    }
+    Ok(ids)
 }
 
 const BAD_REPLY: &str = "模型返回的分类缺失或无效";
@@ -280,13 +349,7 @@ fn request(
             {"role":"user", "content":input.to_string()}
         ]
     });
-    let mut req = agent.post(url);
-    if !config.api_key.trim().is_empty() {
-        req = req.set(
-            "Authorization",
-            &format!("Bearer {}", config.api_key.trim()),
-        );
-    }
+    let req = authorize(agent.post(url), &config.api_key);
     // Never forward raw service errors or headers to the UI or operation log.
     let reply = req
         .send_json(payload)
@@ -351,15 +414,7 @@ pub fn classify(
 ) -> (Vec<Choice>, Vec<String>) {
     let mut warnings = Vec::new();
     let mut remote = model.and_then(|config| match endpoint(config) {
-        Ok(url) => Some((
-            config,
-            url,
-            ureq::AgentBuilder::new()
-                .timeout(Duration::from_secs(35))
-                .redirects(0)
-                .try_proxy_from_env(false)
-                .build(),
-        )),
+        Ok(url) => Some((config, url, model_agent(35))),
         Err(e) => {
             warnings.push(format!("{e}，已使用本地规则"));
             None
@@ -529,6 +584,13 @@ mod tests {
             endpoint(&local).unwrap(),
             "http://127.0.0.1:11434/v1/chat/completions"
         );
+        for suffix in ["", "/models/", "/chat/completions/"] {
+            let settings = model(&format!("https://example.org/provider/v1{suffix}"));
+            assert_eq!(
+                endpoint(&settings).unwrap(),
+                "https://example.org/provider/v1/chat/completions"
+            );
+        }
         assert!(!serde_json::to_string(&local)
             .unwrap()
             .contains(&local.api_key));

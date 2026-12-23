@@ -165,28 +165,45 @@
           <h2>辅助分类模型</h2>
           <label><input id="use-model" type="checkbox" />本次开启</label>
         </div>
-        <p>
-          可连接兼容 Chat Completions
-          的服务。启用后，预览时会把文件名和已有项目名发给该服务。请求失败时使用本地规则。
-        </p>
+        <p>请选择支持 Chat Completions 的模型。预览前会确认发送范围，分类失败时使用本地规则。</p>
         <fieldset id="model" disabled>
-          <label
-            >服务地址<input
-              id="endpoint"
-              type="url"
-              placeholder="http://127.0.0.1:11434/v1"
-              autocomplete="off"
-          /></label>
-          <div class="row">
-            <label>模型名称<input id="model-name" placeholder="填写服务提供的模型名" /></label
-            ><label
-              >API 密钥<input
+          <div class="row connection">
+            <label>
+              服务地址
+              <input
+                id="endpoint"
+                type="url"
+                placeholder="http://127.0.0.1:11434/v1"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </label>
+            <label>
+              API 密钥
+              <input
                 id="key"
                 type="password"
-                placeholder="仅本次使用，可留空"
+                placeholder="无需密钥可留空"
                 autocomplete="off"
-            /></label>
+              />
+            </label>
+            <button id="fetch-models" type="button" aria-controls="model-select" disabled>
+              获取可用模型
+            </button>
           </div>
+          <div class="row">
+            <label>
+              可用模型
+              <select id="model-select" disabled aria-describedby="model-status">
+                <option value="">请先获取模型列表</option>
+              </select>
+            </label>
+            <label>
+              模型名称
+              <input id="model-name" placeholder="从列表选择或手动填写" spellcheck="false" />
+            </label>
+          </div>
+          <p id="model-status" role="status">获取列表时不会发送文件名、项目名或文档内容。</p>
           <label
             ><input id="excerpt" type="checkbox" />同时发送每份支持的文档开头最多 500 个字符</label
           >

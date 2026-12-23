@@ -2,7 +2,7 @@
 
 把散落的文件整理到「归档库 / 项目 / 类别」。先预览每份文档的去向，改好分类再确认。默认在本机处理，复制时保留原件。
 
-[官网产品页](https://www.1516.cloud/products/tidy) · [开始界面](docs/start.png) · [从源码运行](#从源码运行) · [命令行](#命令行)
+[下载安装包](https://github.com/1516Cloudy/1516DocArchive/releases/latest) · [官网产品页](https://www.1516.cloud/products/tidy) · [开始界面](docs/start.png) · [从源码运行](#从源码运行) · [命令行](#命令行)
 
 ![归档预览示例，合同、发票和会议纪要按项目分组，重名文件自动编号](docs/preview.png)
 
@@ -52,7 +52,7 @@ macOS 本机打包并打开应用可运行以下命令。脚本使用本机临�
 open 'target/release/1516归档助手.app'
 ```
 
-Windows 可用 `cargo build --locked --release -p doc-archive-desktop` 构建 `target\release\doc-archive-desktop.exe`。首轮构建及桌面流程在 Apple Silicon Mac 上验证，Windows 尚待实机验证。正式安装包以官网列出的 GitHub Release 为准。
+Windows 可用 `cargo build --locked --release -p doc-archive-desktop` 构建 `target\release\doc-archive-desktop.exe`。如需生成 x64 安装包，可在 GitHub Actions 手动运行「Windows installer」。它会在 Windows 上测试归档引擎，用 Tauri CLI 打包 NSIS 安装程序，校验安装后的程序并检查主窗口能否打开。通过检查后可从本次运行的 Artifacts 下载安装包。公开版本见 [GitHub Releases](https://github.com/1516Cloudy/1516DocArchive/releases)。
 
 ## 命令行
 

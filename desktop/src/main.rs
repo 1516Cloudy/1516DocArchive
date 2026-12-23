@@ -9,6 +9,24 @@ use doc_archive::{
 use std::{path::PathBuf, sync::Mutex};
 use tauri::{async_runtime, Manager, State};
 
+#[cfg(target_os = "macos")]
+mod macos;
+
+#[cfg(target_os = "macos")]
+#[tauri::command]
+async fn mac_tools(
+    action: String,
+    args: serde_json::Value,
+    archive: Option<PathBuf>,
+) -> Result<serde_json::Value, String> {
+    async_runtime::spawn_blocking(move || {
+        macos::prepare_exclusions(&action, archive.as_deref())?;
+        macos::handle(&action, &args)
+    })
+    .await
+    .map_err(|_| "Mac 工具任务中断，请重试".to_string())?
+}
+
 type Session = Mutex<Option<Plan>>;
 
 async fn work<T: Send + 'static>(
@@ -43,7 +61,13 @@ async fn preview(
     rules: Vec<Rule>,
     model: Option<Model>,
 ) -> Result<Plan, String> {
-    let plan = work(move || planner::preview(&sources, &archive, &rules, model.as_ref())).await?;
+    let plan = work(move || {
+        let plan = planner::preview(&sources, &archive, &rules, model.as_ref())?;
+        #[cfg(target_os = "macos")]
+        macos::protect_archive(&plan.archive);
+        Ok(plan)
+    })
+    .await?;
     *session.lock().map_err(|_| "请重启应用")? = Some(plan.clone());
     Ok(plan)
 }
@@ -108,7 +132,9 @@ fn main() {
             revise,
             apply,
             history,
-            undo
+            undo,
+            #[cfg(target_os = "macos")]
+            mac_tools
         ])
         .run(tauri::generate_context!())
         .expect("1516归档助手启动失败");

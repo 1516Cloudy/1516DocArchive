@@ -1,0 +1,332 @@
+#cleaner .cl-banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 18px;
+  min-height: 112px;
+  padding: 20px 23px;
+  background: linear-gradient(110deg, #eff7ff, #f0fbf8);
+  border: 1px solid #d9e9f3;
+  border-radius: 15px;
+}
+#cleaner .cl-banner h2 {
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+#cleaner .cl-banner p {
+  margin: 3px 0 0;
+  color: #50677e;
+  overflow-wrap: anywhere;
+}
+#cleaner .cl-banner button {
+  min-width: 104px;
+  padding: 10px 17px;
+  font-size: 14px;
+}
+#cleaner .cl-glyph,
+#cleaner .cl-catalog > div > span {
+  display: grid;
+  place-items: center;
+  background: #eaf3ff;
+  color: var(--blue);
+  border-radius: 12px;
+  height: 39px;
+  width: 39px;
+}
+#cleaner .cl-glyph {
+  background: white;
+  height: 55px;
+  width: 55px;
+  border: 1px solid #dcebf7;
+  border-radius: 17px;
+}
+#cleaner .cl-glyph svg {
+  height: 31px;
+  width: 31px;
+}
+#cleaner progress {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 7px;
+  accent-color: #148672;
+}
+#cleaner .cl-projects {
+  margin: 24px 0 13px;
+}
+#cleaner .cl-projects p {
+  margin-top: 3px;
+}
+#cleaner .cl-projects button {
+  flex: none;
+}
+#cleaner #clean-projects:not(:empty) {
+  margin: 0 0 16px;
+}
+#cleaner #clean-projects .between,
+#cleaner #clean-scope {
+  padding: 5px 10px 5px 13px;
+  font-size: 13px;
+  color: #355978;
+  border-radius: 8px;
+  background: #f3f7fb;
+  margin-top: 5px;
+}
+#cleaner #clean-scope {
+  margin-top: 14px;
+}
+#cleaner #clean-scope button {
+  flex: none;
+}
+#cleaner #clean-projects svg {
+  width: 16px;
+  height: 16px;
+}
+#cleaner .cl-catalog {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  border-block: 1px solid var(--border);
+}
+#cleaner .cl-catalog > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 3px;
+}
+#cleaner .cl-catalog > div:nth-child(n + 3) {
+  border-top: 1px solid #e8eef5;
+}
+#cleaner .cl-catalog > div:nth-child(4n + 2) > span,
+#cleaner .cl-catalog > div:nth-child(4n + 3) > span {
+  color: #0e8070;
+  background: #e6f7f3;
+}
+#cleaner .cl-catalog > div:last-child {
+  grid-column: 1/-1;
+}
+#cleaner .cl-catalog small {
+  font-size: 12px;
+}
+#cleaner .cl-note {
+  padding: 14px 0;
+  font-size: 12px;
+}
+#cleaner #clean-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#cleaner #clean-groups button {
+  padding: 6px 11px;
+  gap: 6px;
+  border-radius: 8px;
+}
+#cleaner #clean-groups button span {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--grey);
+}
+#cleaner #clean-groups button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: #a3c6f3;
+}
+#cleaner #clean-groups button[aria-pressed="true"] span {
+  color: inherit;
+}
+#cleaner #clean-excluded {
+  margin: 13px 0;
+  border: none;
+  border-radius: 0;
+}
+#cleaner #clean-excluded summary {
+  font-size: 12px;
+  padding: 2px 0;
+  font-weight: 400;
+  background: transparent;
+  color: #546881;
+}
+#cleaner #clean-excluded p {
+  padding: 7px 10px;
+  background: #f7fafc;
+  font-size: 12px;
+}
+#cleaner .cl-tools {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  gap: 12px;
+  scroll-margin-top: 16px;
+}
+#cleaner .cl-tools > :is(input, select) {
+  padding: 8px 11px;
+  font-size: 13px;
+}
+#cleaner .cl-total {
+  padding: 10px 12px;
+  margin-top: 12px;
+  background: #f3f7fb;
+  border-radius: 9px 9px 0 0;
+  font-size: 13px;
+}
+#cleaner .cl-total span {
+  margin-right: auto;
+  color: #61718a;
+}
+#cleaner .cl-total button {
+  padding-block: 0;
+}
+#cleaner #clean-list[aria-busy="true"] {
+  opacity: 0.6;
+}
+#cleaner .cl-file {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border-bottom: 1px solid #e9eef5;
+}
+#cleaner .cl-file:hover {
+  background: #f7fafc;
+}
+#cleaner .cl-file:has(:checked) {
+  background: #f4f9ff;
+}
+#cleaner .cl-file button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  text-align: left;
+  padding: 10px 0;
+  gap: 12px;
+  white-space: normal;
+  border: 0;
+  background: transparent;
+}
+#cleaner .cl-file button:hover {
+  color: var(--blue);
+}
+#cleaner .cl-file button span:nth-child(2) {
+  text-align: right;
+}
+#cleaner .cl-file svg {
+  width: 15px;
+  color: #8196ae;
+}
+#cleaner .cl-file strong,
+#cleaner .cl-file small {
+  display: block;
+}
+#cleaner .cl-file small {
+  font-size: 12px;
+}
+#cleaner .cl-pages {
+  padding: 14px 0 5px;
+  color: #58728b;
+  font-size: 13px;
+}
+#cleaner .cl-pages button {
+  padding: 6px 12px;
+}
+#cleaner .cl-footer {
+  margin: 12px 0 0;
+  z-index: 1;
+}
+#cleaner .cl-footer p {
+  margin-top: 3px;
+  font-size: 12px;
+}
+#cleaner .cl-footer button {
+  padding: 10px 22px;
+}
+#cleaner .cl-empty {
+  padding: 37px 10px;
+  text-align: center;
+}
+#cleaner .cl-empty p {
+  margin-top: 5px;
+}
+#cleaner .cl-report {
+  color: #176550;
+  border: 1px solid #c7ece0;
+  margin-top: 15px;
+  border-radius: 11px;
+  background: #f3fbf8;
+  padding: 16px;
+}
+#cleaner .cl-report details {
+  margin: 10px 0 0;
+  font-size: 13px;
+  background: white;
+}
+#cleaner .cl-report details p {
+  overflow-wrap: anywhere;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+}
+#cleaner .cl-report > p {
+  margin-top: 4px;
+}
+#cleaner #clean-preview {
+  width: min(520px, 88vw);
+}
+#cleaner #clean-details {
+  margin: 15px 0 18px;
+  overflow-wrap: anywhere;
+}
+#cleaner #clean-details dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 9px 16px;
+  font-size: 13px;
+}
+#cleaner #clean-details dd {
+  margin: 0;
+}
+#cleaner #clean-details dt {
+  color: var(--grey);
+}
+#cleaner #clean-details p {
+  padding: 12px;
+  border-radius: 9px;
+  background: #f0f6ff;
+  color: #395b78;
+}
+@media (max-width: 970px) {
+  #cleaner .cl-banner {
+    padding: 16px;
+    column-gap: 12px;
+  }
+  #cleaner .cl-glyph {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  #cleaner .cl-banner h2 {
+    font-size: 18px;
+  }
+  #cleaner .cl-catalog {
+    column-gap: 15px;
+  }
+  #cleaner .cl-catalog > div {
+    gap: 9px;
+    padding-block: 12px;
+  }
+  #cleaner .cl-catalog > div > span {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+}
+@media (max-height: 720px) {
+  #cleaner .cl-banner {
+    min-height: 86px;
+    padding-block: 14px;
+  }
+  #cleaner .cl-projects {
+    margin: 16px 0 10px;
+  }
+  #cleaner .cl-catalog > div {
+    padding-block: 11px;
+  }
+}

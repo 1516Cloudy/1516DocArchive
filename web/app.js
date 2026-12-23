@@ -72,6 +72,7 @@ function confirmAction(title, description, button, edit = null) {
   return new Promise((resolve) => (dialog.onclose = () => resolve(dialog.returnValue === "ok")));
 }
 function display(page) {
+  const previous = active;
   active = page;
   const tab = page === "result" || page === "preview" ? "start" : page;
   for (const button of $$("nav button")) {
@@ -85,6 +86,7 @@ function display(page) {
   $("steps").hidden = step < 0;
   $$("#steps b").forEach((b, i) => (b.className = i === step ? "current" : i < step ? "done" : ""));
   window.scrollTo(0, 0);
+  window.Mac?.navigation(previous, page);
 }
 function go(page) {
   if (page === "history")

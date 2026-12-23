@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key><string>cloud.1516.docarchive.fan</string>
+    <key>BundleProgram</key><string>Contents/MacOS/cloud.1516.docarchive.fan</string>
+    <key>MachServices</key>
+    <dict><key>cloud.1516.docarchive.fan</key><true/></dict>
+    <key>ProcessType</key><string>Background</string>
+</dict>
+</plist>

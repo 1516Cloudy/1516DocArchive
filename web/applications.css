@@ -1,0 +1,218 @@
+#applications .app-summary {
+  margin-bottom: 16px;
+}
+#applications .app-summary p {
+  margin: 4px 0 0;
+}
+#applications .app-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 152px 146px;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+#applications .app-tools :is(input, select) {
+  font-size: 13px;
+  height: 40px;
+}
+#applications .app-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+  gap: 16px;
+}
+#applications .app-columns > div {
+  height: clamp(350px, calc(100vh - 284px), 810px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  scrollbar-gutter: stable;
+}
+#applications #app-list {
+  padding: 6px;
+}
+#applications #app-list > p {
+  padding: 14px;
+}
+#applications #app-list button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 11px;
+  text-align: left;
+  padding: 10px 9px;
+  border-color: transparent;
+}
+#applications #app-list button[aria-pressed="true"] {
+  background: #eaf3ff;
+  color: #1257ad;
+}
+#applications #app-list button + button {
+  margin-top: 2px;
+}
+#applications #app-list :is(strong, small) {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#applications #app-list strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+#applications #app-list small {
+  font-size: 12px;
+}
+#applications .app-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0c996f;
+}
+#applications .app-thumb {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  aspect-ratio: 1;
+  flex: none;
+}
+#applications .app-thumb img {
+  width: 100%;
+  height: auto;
+}
+#applications .app-fallback {
+  background: #dfebfa;
+  color: #346098;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 600;
+  width: 85%;
+  aspect-ratio: 1;
+  border-radius: 24%;
+}
+#applications #app-detail {
+  padding: 20px 24px;
+  overflow-wrap: anywhere;
+}
+#applications .app-heading {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+#applications .app-heading .app-thumb {
+  width: 56px;
+}
+#applications .app-heading p {
+  margin: 3px 0 0;
+}
+#applications dl {
+  display: grid;
+  grid-template-columns: 67px minmax(0, 1fr);
+  gap: 7px 10px;
+  font-size: 13px;
+  margin: 18px 0;
+}
+#applications dt {
+  color: var(--grey);
+}
+#applications dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#applications dd .link {
+  padding: 0 0 0 6px;
+}
+#applications .app-group {
+  border-top: 1px solid var(--border);
+  margin: 18px 0 0;
+  padding-top: 15px;
+}
+#applications .app-group p {
+  margin: 5px 0 12px;
+}
+#applications .app-group label {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+#applications .app-group select {
+  width: auto;
+  padding: 5px 9px;
+}
+#applications .app-note,
+#applications #app-progress {
+  background: #f0f6fe;
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: #365575;
+  margin: 10px 0 12px;
+  overflow-wrap: anywhere;
+}
+#applications #app-progress.app-error,
+#applications .app-risk {
+  color: #96401b;
+}
+#applications #app-progress.app-error {
+  background: #fff4ea;
+}
+#applications .app-note.app-new {
+  background: #e8f8f2;
+  color: #126c50;
+}
+#applications .app-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#applications .app-removal label {
+  align-items: flex-start;
+  cursor: pointer;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+#applications .app-removal label input {
+  margin-top: 2px;
+}
+#applications .app-removal small {
+  font-size: 12px;
+}
+#applications .app-removal + .app-actions {
+  margin-top: 16px;
+  font-size: 13px;
+}
+#applications .app-danger {
+  background: #b73420;
+  color: #fff;
+  border-color: #b73420;
+}
+#applications .app-danger:hover:enabled {
+  background: #972916;
+}
+#applications #app-scope {
+  margin-top: 12px;
+  font-size: 12px;
+}
+@media (max-width: 980px) {
+  #applications .app-columns {
+    gap: 10px;
+    grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+  }
+  #applications .app-tools {
+    grid-template-columns: minmax(0, 1fr) 123px 124px;
+    gap: 7px;
+  }
+  #applications #app-detail {
+    padding: 16px;
+  }
+  #applications #app-list button {
+    gap: 7px;
+    padding: 8px 5px;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+  #applications .app-thumb {
+    width: 32px;
+  }
+  #applications dl {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+}

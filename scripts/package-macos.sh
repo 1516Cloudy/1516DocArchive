@@ -26,6 +26,7 @@ identifier=$(plutil -extract identifier raw -o - "$config")
 version=$(plutil -extract version raw -o - "$config")
 binary=doc-archive-desktop
 export CARGO_TARGET_DIR="$PWD/target"
+export MACOSX_DEPLOYMENT_TARGET=13.0
 if [[ $profile == release ]]; then
   cargo build --locked --release -p "$binary"
 else
@@ -48,6 +49,7 @@ plutil -insert CFBundleIconFile -string icon.icns "$plist"
 plutil -insert CFBundlePackageType -string APPL "$plist"
 plutil -insert CFBundleShortVersionString -string "$version" "$plist"
 plutil -insert CFBundleVersion -string "$version" "$plist"
+plutil -insert LSMinimumSystemVersion -string "$MACOSX_DEPLOYMENT_TARGET" "$plist"
 plutil -insert CFBundleDevelopmentRegion -string zh_CN "$plist"
 plutil -insert LSApplicationCategoryType -string public.app-category.productivity "$plist"
 plutil -insert NSHighResolutionCapable -bool true "$plist"

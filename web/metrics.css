@@ -1,0 +1,167 @@
+#metrics {
+  --sea: #058875;
+  --sky: #176bda;
+  --muted: #586d82;
+  --panel: #f9fbfe;
+  container-type: inline-size;
+}
+#metrics :is(.met-bar, .met-title, h3, .met-fan > div, #met-manual) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#metrics .met-bar,
+#metrics .met-title {
+  justify-content: space-between;
+}
+#metrics .met-bar {
+  margin: -5px 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+#metrics #met-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+#metrics #met-clock.live::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0caa85;
+  box-shadow: 0 0 0 4px #e3f7f2;
+  margin-left: 4px;
+}
+#metrics .met-grid,
+#metrics #met-fans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+#metrics :is(article, .met-vent) {
+  --ink: var(--sky);
+  min-width: 0;
+  background: linear-gradient(152deg, #fff 30%, var(--panel));
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 15px 17px 14px;
+  box-shadow: 0 3px 7px #304e6c04;
+}
+#metrics :is(#met-ram, #met-net, #met-battery) {
+  --ink: var(--sea);
+  --panel: #f7fcfb;
+}
+#metrics #met-temp {
+  --ink: #ce6329;
+  --panel: #fffbf5;
+}
+#metrics .met-title svg {
+  color: var(--ink);
+  width: 18px;
+  height: 18px;
+}
+#metrics .met-title span,
+#metrics small {
+  font-size: 12px;
+  color: var(--muted);
+}
+#metrics .met-value {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 8px 0 4px;
+  font-size: 27px;
+  line-height: 1.22;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+#metrics .met-value small {
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: normal;
+}
+#metrics .met-graph {
+  color: var(--ink);
+  width: 100%;
+  height: clamp(45px, 7vh, 67px);
+  display: block;
+}
+#metrics .met-lines {
+  stroke: #bdccdd;
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  opacity: 0.56;
+}
+#metrics .met-line-1 {
+  color: var(--sky);
+}
+#metrics .met-line-2 {
+  color: var(--sea);
+}
+#metrics .met-info {
+  margin-top: 7px;
+  min-height: 39px;
+}
+#metrics p {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+#metrics .met-vent {
+  margin-top: 14px;
+  padding-block: 14px;
+}
+#metrics #met-fans {
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 12px;
+}
+#metrics .met-fan {
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 2px solid #a0c9fb;
+}
+#metrics .met-fan:nth-child(even) {
+  border-color: #81d2c4;
+}
+#metrics .met-fan small {
+  margin: 0;
+}
+#metrics .met-fan b {
+  font-weight: 600;
+}
+#metrics .met-fan > div {
+  margin-bottom: 3px;
+  font-size: 13px;
+}
+#metrics #met-note {
+  margin-top: 12px;
+}
+#metrics #met-tools {
+  margin-top: 14px;
+}
+#metrics #met-manual {
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+}
+#metrics #met-rpm {
+  width: 96px;
+}
+#metrics #met-index {
+  width: auto;
+}
+#metrics .caution {
+  color: #b64c0a;
+}
+@container (max-width: 740px) {
+  #metrics .met-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 490px) {
+  #metrics .met-grid {
+    grid-template-columns: 1fr;
+  }
+}

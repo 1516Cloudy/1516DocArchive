@@ -1,0 +1,10 @@
+/target/
+/desktop/gen/
+.DS_Store
+.env*
+*.pem
+*.key
+*.log
+*.local
+.idea/
+.vscode/

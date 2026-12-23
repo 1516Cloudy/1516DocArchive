@@ -29,8 +29,16 @@ jobs:
           $folder = Join-Path $env:RUNNER_TEMP 'DocArchiveTest'
           $setup = Start-Process $installers[0].FullName -ArgumentList "/S /D=$folder" -Wait -PassThru
           if ($setup.ExitCode -ne 0) { throw "Installer exited with $($setup.ExitCode)" }
-          $hash = (Get-FileHash target/release/doc-archive-desktop.exe).Hash
-          $installed = @(Get-ChildItem $folder -Filter *.exe -File | Where-Object { (Get-FileHash $_).Hash -eq $hash })
+          # Tauri stamps the NSIS bundle type into the installed copy only.
+          $built = [IO.File]::ReadAllBytes((Resolve-Path target/release/doc-archive-desktop.exe))
+          $bytes = [Text.Encoding]::Latin1
+          $stamp = $bytes.GetString($built).Replace('__TAURI_BUNDLE_TYPE_VAR_UNK', '__TAURI_BUNDLE_TYPE_VAR_NSS')
+          $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes.GetBytes($stamp)))
+          $installed = @(Get-ChildItem $folder -Filter *.exe -File | Where-Object {
+            $actual = (Get-FileHash -LiteralPath $_.FullName).Hash
+            Write-Host "$($_.Name) $actual"
+            $actual -eq $hash
+          })
           if ($installed.Count -ne 1) { throw 'Installed executable did not match the build' }
           $app = Start-Process $installed[0].FullName -PassThru
           try {
@@ -45,7 +53,7 @@ jobs:
           } finally {
             if (!$app.HasExited) { $app.Kill() }
           }
-          Get-FileHash $installers[0].FullName
+          Write-Host "Installer SHA256 $((Get-FileHash $installers[0].FullName).Hash)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: 1516DocArchive-Windows-x64
